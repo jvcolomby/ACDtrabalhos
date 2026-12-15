@@ -1,0 +1,26 @@
+EAD 1: Herança com veículos
+
+Atividade de Programação Orientada a Objetos em Java sobre herança, encapsulamento e polimorfismo.
+
+Classes
+Classe	Descrição
+Vehicle	Classe base. Atributos: passageiros, capacidade do tanque (galões) e consumo (mpg). Calcula a autonomia (getRange() = tanque × consumo).
+Truck	Estende Vehicle. Acrescenta a capacidade de carga (kg).
+OffRoad	Estende Vehicle. Acrescenta a altura em relação ao solo (cm).
+VehicleTest	Programa principal que cria os veículos e imprime os resultados.
+
+Os atributos são privados. Os setters só aceitam valores maiores ou iguais a zero. Cada subclasse sobrescreve toString() e reaproveita o da classe base com super.toString().
+
+Como executar
+
+Requisito: JDK 11 ou superior.
+
+Dentro da pasta EAD1ACD-main:
+
+bash
+javac *.java
+java VehicleTest
+O que o programa faz
+Cria um carro (Vehicle), um caminhão (Truck) e um jipe (OffRoad) e imprime os três.
+Guarda os três em um vetor Vehicle[] e percorre com um laço, mostrando o polimorfismo: cada objeto usa o próprio toString().
+Altera a capacidade de carga do caminhão com setCargoCap(6000.0) e imprime o novo valor.
