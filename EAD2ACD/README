@@ -1,0 +1,44 @@
+# EAD 2: Sistema de pedidos de mercado
+
+Atividade de Programação Orientada a Objetos em Java, baseada em um **diagrama de classes UML**. É uma aplicação de console para fazer pedidos em um mercado e pagá-los.
+
+## Classes
+
+| Classe | Descrição |
+| --- | --- |
+| `Produto` | Descrição, preço e estoque. Confere e baixa o estoque. |
+| `Item` | Um produto com a quantidade pedida. Calcula o subtotal. |
+| `Pedido` | Cliente, lista de itens e forma de pagamento. Calcula o total e registra o pagamento. |
+| `Cliente` | Nome e CPF. |
+| `Descricao` (enum) | `ARROZ`, `FEIJAO`, `FARINHA`, `LEITE`. |
+| `TipoPagamento` (enum) | `DINHEIRO`, `CHEQUE`, `CARTAO`, `PIX`. |
+| `Main` | Menu de console. |
+
+## Como executar
+
+Requisito: JDK 11 ou superior.
+
+Dentro da pasta `EAD2ACD`:
+
+```bash
+javac *.java
+java Main
+```
+
+## Como usar
+
+O menu principal tem três opções:
+
+```
+1) Novo pedido
+2) Realizar pagamento
+0) Sair da aplicacao
+```
+
+1. **Novo pedido:** informe o nome e o CPF do cliente, depois escolha os produtos pelo número e a quantidade. Digite `0` para terminar a lista. Se o estoque não for suficiente, o item é recusado. Um pedido sem itens é cancelado.
+2. **Realizar pagamento:** mostra o total e pede a forma de pagamento. Ao pagar, o estoque dos produtos é baixado e o pedido fica marcado como pago.
+3. **Sair:** encerra o programa.
+
+Produtos cadastrados no início: Arroz (R$ 25,90), Feijão (R$ 8,50), Farinha (R$ 6,20) e Leite (R$ 4,75).
+
+> Digite apenas números nos menus. Texto no lugar de um número encerra o programa com erro.
