@@ -1,0 +1,21 @@
+# TP1 - Algoritmos de ordenação
+
+## Objetivo
+
+Implementar dez algoritmos de ordenação e comparar o comportamento deles por meio de testes e experimentos de desempenho.
+
+## O que foi feito
+
+- Implementei Bubble, Insertion, Selection, Shell, Heap, Merge, Quick, Counting, Radix e Bucket Sort.
+- Preparei testes com entradas crescentes, decrescentes, aleatórias e repetidas.
+- Criei executores com aquecimentos da JVM, cópias equivalentes das entradas e medição somente da ordenação.
+- Registrei 4.620 tempos individuais, com 35 repetições por configuração.
+- Calculei média, mediana, mínimo, máximo e desvio-padrão.
+- Organizei os resultados em gráficos, relatório técnico e apresentação.
+
+## Dificuldades e decisões
+
+O maior desafio foi executar algoritmos quadráticos com 100.000 elementos. Bubble, Insertion e Selection exigiram bastante tempo, então os limites foram definidos por grupo de algoritmo. Quick Sort também precisou de uma escolha de pivô mais adequada e controle da recursão para trabalhar com entradas ordenadas de até 1.000.000 de elementos.
+
+Os algoritmos lineares foram analisados separadamente porque dependem do domínio dos valores. Counting e Radix receberam inteiros não negativos, enquanto Bucket recebeu valores normalizados no intervalo de zero inclusive a um exclusivo.
+
