@@ -1,0 +1,42 @@
+# Ordenação híbrida: QuickSort + InsertionSort
+
+Atividade de recuperação da disciplina de Algoritmos e Classificação de Dados. O programa ordena vetores de inteiros com um QuickSort que, quando o trecho fica pequeno, passa a usar o InsertionSort.
+
+## Como funciona
+
+- O QuickSort divide o vetor recursivamente enquanto o trecho tiver **mais de 32 elementos** (`TAMANHO_MINIMO = 32`).
+- Quando o trecho tem 32 elementos ou menos, a recursão para e o **InsertionSort** ordena aquele pedaço.
+- A divisão usa o **esquema de Hoare** com pivô escolhido pela **mediana de três** (início, meio e fim). Isso evita o pior caso em vetores já ordenados e funciona bem com muitos valores repetidos.
+
+## Por que 32?
+
+O valor foi escolhido por medição (n = 2.000.000, dados aleatórios, melhor de 7 rodadas). O tempo cai até a faixa de 32 a 64 e volta a subir acima de 128. Escolhemos 32 porque fica na região ótima e é mais seguro que 64 em entradas ruins para a inserção. A justificativa completa está no comentário no topo do código.
+
+## Arquivo
+
+- `hibridoquickinsercao.java`: algoritmo, testes de correção e comparação de limites.
+
+## Como executar
+
+Requisito: JDK 11 ou superior (testado com Java 21).
+
+Dentro da pasta `ordenaçãohibrida`:
+
+```bash
+java hibridoquickinsercao.java
+```
+
+> Use esse comando em vez de `javac`. O arquivo está em minúsculas, mas a classe pública se chama `HibridoQuickInsercao`, e o `javac` exige que os nomes sejam iguais. O modo `java arquivo.java` não tem essa exigência.
+
+Para compilar com `javac`, copie o arquivo com o nome da classe:
+
+```bash
+cp hibridoquickinsercao.java HibridoQuickInsercao.java
+javac HibridoQuickInsercao.java
+java HibridoQuickInsercao
+```
+
+## O que o programa faz
+
+1. **Testes de correção.** Compara o resultado com `Arrays.sort` (usado só como referência) em 12 casos: vazio, 1 e 2 elementos, trecho curto, aleatórios (50, 1.000 e 1.000.000), já ordenado, ordem inversa, todos iguais, muitos repetidos e com negativos. Cada linha termina em `OK` ou `FALHOU`.
+2. **Comparação de limites.** Mede o tempo para os limites 1, 4, 8, 16, 32, 64, 128 e 256. Os tempos absolutos mudam de máquina para máquina. O formato da curva é que se repete.
