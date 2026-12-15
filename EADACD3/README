@@ -1,0 +1,38 @@
+# EAD 3: Expressões aritméticas com Composite
+
+Atividade de Programação Orientada a Objetos em Java com o padrão de projeto **Composite**. As expressões podem ser aninhadas em qualquer nível, e cada uma sabe se calcular com `evaluate()`.
+
+## Classes
+
+| Classe | Descrição |
+| --- | --- |
+| `Expression` | Classe abstrata com o método `evaluate()`. |
+| `Number` | Folha: guarda um valor e o devolve. |
+| `Sum` | Soma todas as expressões adicionadas (aceita 2 ou mais). |
+| `Multiplication` | Multiplica todas as expressões adicionadas (aceita 2 ou mais). |
+| `Subtraction` | Primeira expressão menos a segunda. |
+| `Division` | Primeira expressão dividida pela segunda. |
+| `Main` | Monta e calcula cinco expressões de exemplo. |
+
+Cada operação recebe outras `Expression` por `add(...)`. Uma soma pode conter um número, uma multiplicação ou outra soma, o que permite montar expressões como árvores.
+
+## Como executar
+
+Requisito: JDK 11 ou superior.
+
+Dentro da pasta `EADACD3`:
+
+```bash
+javac *.java
+java Main
+```
+
+## Saída esperada
+
+```
+(10 + 20) x (50 - 5) = 1350.0
+10 + 20 + 30 = 60.0
+(10 + 20) x 5 = 150.0
+(100 - 20) / (5 + 3) = 10.0
+((10 + 20) x 5) - ((100 / 4) + 7) = 118.0
+```
