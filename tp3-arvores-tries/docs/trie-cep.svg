@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+  <title id="title">Trie de prefixos de CEP</title>
+  <desc id="desc">Da raiz partem os dígitos 9 e 0. O caminho 9, 6, 0 tem regras nos prefixos 9, 96 e 960. O caminho 0, 1, 0 tem regras em 01 e 010.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#76a65b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .ligacao { fill: none; stroke: #76a65b; stroke-width: 3; marker-end: url(#seta); }
+      .no { fill: #d8dad6; stroke: #b5bab2; stroke-width: 2; }
+      .digito { fill: #263329; font: 31px Georgia, serif; text-anchor: middle; dominant-baseline: central; }
+      .raiz { fill: #5d9252; font: 24px Georgia, serif; text-anchor: middle; dominant-baseline: central; }
+      .regra { fill: #477c45; font: bold 23px Arial, sans-serif; }
+      .exemplo { fill: #263329; font: 26px Arial, sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="1100" height="590" fill="#fbfcf9"/>
+  <path class="ligacao" d="M520 95 L329 165"/>
+  <path class="ligacao" d="M580 95 L771 165"/>
+  <path class="ligacao" d="M300 221 L300 274"/>
+  <path class="ligacao" d="M300 332 L300 385"/>
+  <path class="ligacao" d="M800 221 L800 274"/>
+  <path class="ligacao" d="M800 332 L800 385"/>
+  <circle class="no" cx="550" cy="70" r="37"/>
+  <circle class="no" cx="300" cy="190" r="31"/>
+  <circle class="no" cx="800" cy="190" r="31"/>
+  <circle class="no" cx="300" cy="305" r="31"/>
+  <circle class="no" cx="800" cy="305" r="31"/>
+  <circle class="no" cx="300" cy="420" r="31"/>
+  <circle class="no" cx="800" cy="420" r="31"/>
+  <text class="raiz" x="550" y="70">raiz</text>
+  <text class="digito" x="300" y="190">9</text>
+  <text class="digito" x="300" y="305">6</text>
+  <text class="digito" x="300" y="420">0</text>
+  <text class="digito" x="800" y="190">0</text>
+  <text class="digito" x="800" y="305">1</text>
+  <text class="digito" x="800" y="420">0</text>
+  <text class="regra" x="345" y="198">regra 9</text>
+  <text class="regra" x="345" y="313">regra 96</text>
+  <text class="regra" x="345" y="428">regra 960</text>
+  <text class="regra" x="845" y="313">regra 01</text>
+  <text class="regra" x="845" y="428">regra 010</text>
+  <text class="exemplo" x="550" y="540">96012345 usa a regra 960</text>
+</svg>

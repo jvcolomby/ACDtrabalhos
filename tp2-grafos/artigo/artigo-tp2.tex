@@ -1,0 +1,92 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+\geometry{margin=1.8cm}
+\setlength{\columnsep}{0.7cm}
+\title{Representações de grafos e desempenho de algoritmos de caminhos mínimos}
+\author{Tiago Saraçol \and João Colomby\\[2mm]
+\small Algoritmos e Classificação de Dados -- UNIPAMPA\\
+\small Professor: Carlos Michael Betemps}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este trabalho implementa nove algoritmos de grafos em Java e compara lista de adjacência (LA) e matriz de adjacência (MA) na execução de Bellman--Ford e Dijkstra. Foram usados 15 grafos dirigidos, com 100, 200 e 500 vértices e cinco densidades nominais, em dez repetições por combinação. Os tempos, as alocações durante a execução e a memória retida pelas representações foram medidos separadamente. Nos dados observados, LA apresentou menor média de tempo em todas as 15 amostras com Bellman--Ford e em 13 com Dijkstra. A diferença depende do grafo e não constitui, isoladamente, rejeição estatística de uma hipótese.
+\end{abstract}
+
+\section{Introdução e objetivo}
+Grafos podem ser representados por listas ou matrizes de adjacência. A escolha altera o custo de armazenamento e de acesso às arestas, e pode afetar o desempenho de algoritmos. O objetivo deste trabalho é avaliar, do ponto de vista do programador, como a representação e a densidade influenciam o tempo de execução de Bellman--Ford e Dijkstra em Java, no contexto do componente de Algoritmos e Classificação de Dados. Também foram implementados busca em largura, busca em profundidade, ordenação topológica, Kruskal, Prim, Floyd--Warshall e Ford--Fulkerson, disponíveis em um menu que mostra o grafo, o resultado e o tempo de cada execução.
+
+O fator A é a representação (LA ou MA); o fator B é o tipo de grafo, aproximado pela densidade. A hipótese nula para A propõe médias semelhantes entre LA e MA em grafos esparsos e densos; a alternativa propõe diferença em pelo menos uma dessas situações. Para B, a hipótese nula propõe médias semelhantes entre grafos esparsos e densos dentro de cada representação, enquanto a alternativa propõe diferença em pelo menos uma. As hipóteses são avaliadas aqui descritivamente, sem teste de significância.
+
+\section{Implementação e método}
+As classes Java representam grafos dirigidos e não dirigidos, ponderados ou não, por LA ou MA, conforme o modelo de objetos fornecido na disciplina. O menu usa pequenos grafos adequados às restrições de cada algoritmo. Os testes automáticos cobrem as representações, a leitura, os algoritmos e as 18 combinações do menu (nove opções em LA e MA).
+
+Para o experimento, foram usados os 15 arquivos \texttt{.gr} fornecidos: 100, 200 ou 500 vértices, com densidades nominais 0,2; 0,4; 0,6; 0,8; 1,0. Cada arquivo foi carregado nas duas representações. Como há arcos repetidos nos arquivos, manteve-se o menor peso por par origem--destino para que LA e MA descrevessem exatamente o mesmo grafo. Com isso, a densidade real, calculada como $|E|/[|V|(|V|-1)]$, variou aproximadamente de 0,18 a 0,63; mesmo o grupo rotulado 1,0 não corresponde a um grafo completo.
+
+Bellman--Ford e Dijkstra partiram do vértice interno 0. Para cada arquivo e representação, as distâncias dos dois algoritmos foram comparadas antes e durante a coleta. Houve três aquecimentos e dez medições por combinação: $15\times2\times2\times10=600$ tempos individuais. O tempo foi obtido com \texttt{System.nanoTime()} apenas ao redor da chamada do algoritmo. A coluna de alocação registra os bytes alocados pela thread nessa chamada; ela não mede o espaço permanente do grafo.
+
+A memória retida por LA e MA foi medida em experimento separado, com dez cargas de cada arquivo em cada representação ($15\times2\times10=300$ observações). Em cada carga, comparou-se o heap usado antes e depois da leitura do grafo, com solicitação de coleta de lixo e referência forte ao grafo carregado. Essa diferença estima a ocupação retida da estrutura; não é o pico de memória do processo e está sujeita ao comportamento do coletor de lixo.
+
+\section{Resultados de tempo}
+Os seis diagramas de caixa nas Figuras~\ref{fig:bf} e~\ref{fig:dij} apresentam as dez repetições de cada par representação--densidade, separadas por algoritmo e tamanho. Em cada caixa, a linha central é a mediana. A Tabela~\ref{tab:razoes} resume, para cada tamanho, a mediana das cinco razões entre as \emph{médias} de tempo MA/LA. Razão superior a 1 indica MA mais lenta. A análise das médias mostra LA mais rápida em 15 de 15 grafos com Bellman--Ford e em 13 de 15 com Dijkstra. As exceções para Dijkstra foram 100 vértices e densidade nominal 0,2, e 500 vértices e densidade nominal 0,6.
+
+\begin{table}[H]
+\centering
+\caption{Mediana das cinco razões entre médias de tempo MA/LA.}
+\label{tab:razoes}
+\begin{tabular}{lccc}
+\toprule
+Algoritmo & 100 V & 200 V & 500 V \\
+\midrule
+Bellman--Ford & 1,66 & 2,49 & 1,41 \\
+Dijkstra & 1,23 & 1,73 & 1,29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O efeito da densidade não foi estritamente monotônico. Por exemplo, em 500 vértices com Dijkstra em LA, as médias cresceram de 1,45 ms na densidade nominal 0,2 para 7,72 ms na densidade 1,0, mas há oscilações entre pontos intermediários. Em Bellman--Ford com 100 vértices e densidade 0,8, a média de MA (11,73 ms) foi influenciada por valores altos; por isso os boxplots e as medianas também são importantes para interpretar a dispersão.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.32\textwidth]{../graficos/boxplot-bellmanford-100.png}\hfill
+\includegraphics[width=0.32\textwidth]{../graficos/boxplot-bellmanford-200.png}\hfill
+\includegraphics[width=0.32\textwidth]{../graficos/boxplot-bellmanford-500.png}
+\caption{Bellman--Ford: tempos em ms para 100, 200 e 500 vértices. Cada densidade possui dez medições por representação.}
+\label{fig:bf}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.32\textwidth]{../graficos/boxplot-dijkstra-100.png}\hfill
+\includegraphics[width=0.32\textwidth]{../graficos/boxplot-dijkstra-200.png}\hfill
+\includegraphics[width=0.32\textwidth]{../graficos/boxplot-dijkstra-500.png}
+\caption{Dijkstra: tempos em ms para 100, 200 e 500 vértices, nas duas representações.}
+\label{fig:dij}
+\end{figure*}
+
+\section{Resultados de memória}
+As medianas de memória retida aumentaram com o número de vértices e arestas em ambas as representações. Para 500 vértices e densidade nominal 0,2, LA ocupou cerca de 1,82 MiB e MA, 2,56 MiB (razão 1,40). Na densidade nominal 1,0, os valores foram 6,58 MiB e 6,82 MiB (razão 1,04). A diferença diminuiu à medida que mais pares de vértices receberam arestas. Essas medidas são distintas dos bytes temporariamente alocados durante Bellman--Ford e Dijkstra no arquivo de tempos.
+
+\section{Discussão das hipóteses e limitações}
+Os resultados não sustentam descritivamente a semelhança das médias de LA e MA proposta pela hipótese nula do fator A: a lista foi mais rápida na grande maioria dos pares. A densidade também se relaciona com o custo em várias séries, mas o efeito não é uniforme; assim, a hipótese do fator B não pode ser resumida por uma única direção de crescimento. Como não foi aplicado teste estatístico formal, não se afirma rejeição estatística de nenhuma hipótese.
+
+Há apenas um arquivo de grafo por combinação de tamanho e densidade; as dez repetições do mesmo arquivo não substituem dez grafos independentes. A ordem fixa das execuções pode sofrer efeitos de JIT, coleta de lixo e carga da máquina. A deduplicação dos arcos reduziu a densidade real; portanto, a oposição entre ``esparso'' e ``denso'' deve ser interpretada relativamente às amostras disponíveis. A estimativa de heap retido também depende da coleta de lixo. Essas limitações restringem generalizações para outros grafos, implementações ou computadores.
+
+\section{Conclusão}
+As nove implementações podem ser demonstradas por menu, com visualização da entrada, saída e tempo. No experimento obrigatório, a representação por lista predominou em tempo e memória retida, sobretudo nos grafos menos densos. A matriz aproximou-se da lista em memória conforme aumentou a densidade, mas não se observou vantagem geral de tempo para MA. A escolha da representação deve considerar o algoritmo, a densidade real, o tamanho e as características da implementação.
+
+\begin{thebibliography}{9}
+\bibitem{cormen} CORMEN, T. H. et al. \emph{Algoritmos: teoria e prática}. 4. ed. GEN LTC, 2024.
+\bibitem{gtgraph} GTgraph. \emph{A suite of synthetic random graph generators}. 2024. \texttt{https://github.com/Bader-Research/GTgraph}.
+\bibitem{wohlin} WOHLIN, C. et al. \emph{Experimentation in software engineering}. Springer, 2012.
+\bibitem{travassos} TRAVASSOS, G. H.; GUROV, D.; AMARAL, E. A. G. \emph{Introdução à Engenharia de Software Experimental}. COPPE/UFRJ, 2002.
+\end{thebibliography}
+\end{document}

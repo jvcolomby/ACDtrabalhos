@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Trie das regras de frete por CEP</title>
+  <desc id="descricao">A raiz tem três ramos independentes. O ramo 0 leva às regras 01 e 010. O ramo 2 tem as regras 2 e 20. O ramo 9 tem as regras 9, 96 e 960. Nós verdes possuem regra; o nó amarelo 0 não possui regra.</desc>
+  <defs>
+    <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#111"/>
+    </marker>
+    <style>
+      .fundo { fill: #fff; }
+      .seta { fill: none; stroke: #111; stroke-width: 2.5; marker-end: url(#ponta); }
+      .raiz { fill: #fff; stroke: #111; stroke-width: 2.5; }
+      .sem-regra { fill: #ffe994; stroke: #111; stroke-width: 2.5; }
+      .com-regra { fill: #2ceb48; stroke: #111; stroke-width: 2.5; }
+      .digito { fill: #111; font: 31px Georgia, serif; text-anchor: middle; dominant-baseline: central; }
+      .nome { fill: #111; font: 26px Georgia, serif; text-anchor: middle; dominant-baseline: central; }
+      .rotulo { fill: #222; font: 20px Arial, sans-serif; dominant-baseline: central; }
+      .legenda { fill: #333; font: 18px Arial, sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect class="fundo" width="1000" height="610"/>
+
+  <path class="seta" d="M465 90 L205 162"/>
+  <path class="seta" d="M500 107 L500 154"/>
+  <path class="seta" d="M535 90 L795 162"/>
+  <path class="seta" d="M180 220 L180 286"/>
+  <path class="seta" d="M500 220 L500 286"/>
+  <path class="seta" d="M820 220 L820 286"/>
+  <path class="seta" d="M180 354 L180 420"/>
+  <path class="seta" d="M820 354 L820 420"/>
+
+  <ellipse class="raiz" cx="500" cy="72" rx="52" ry="35"/>
+  <text class="nome" x="500" y="73">Raiz</text>
+
+  <circle class="sem-regra" cx="180" cy="188" r="32"/>
+  <text class="digito" x="180" y="189">0</text>
+  <circle class="com-regra" cx="500" cy="188" r="32"/>
+  <text class="digito" x="500" y="189">2</text>
+  <text class="rotulo" x="545" y="189">regra 2</text>
+  <circle class="com-regra" cx="820" cy="188" r="32"/>
+  <text class="digito" x="820" y="189">9</text>
+  <text class="rotulo" x="865" y="189">regra 9</text>
+
+  <circle class="com-regra" cx="180" cy="322" r="32"/>
+  <text class="digito" x="180" y="323">1</text>
+  <text class="rotulo" x="225" y="323">regra 01</text>
+  <circle class="com-regra" cx="500" cy="322" r="32"/>
+  <text class="digito" x="500" y="323">0</text>
+  <text class="rotulo" x="545" y="323">regra 20</text>
+  <circle class="com-regra" cx="820" cy="322" r="32"/>
+  <text class="digito" x="820" y="323">6</text>
+  <text class="rotulo" x="865" y="323">regra 96</text>
+
+  <circle class="com-regra" cx="180" cy="456" r="32"/>
+  <text class="digito" x="180" y="457">0</text>
+  <text class="rotulo" x="225" y="457">regra 010</text>
+  <circle class="com-regra" cx="820" cy="456" r="32"/>
+  <text class="digito" x="820" y="457">0</text>
+  <text class="rotulo" x="865" y="457">regra 960</text>
+
+  <circle class="sem-regra" cx="290" cy="552" r="15"/>
+  <text class="legenda" x="410" y="558">sem regra</text>
+  <circle class="com-regra" cx="590" cy="552" r="15"/>
+  <text class="legenda" x="717" y="558">regra cadastrada</text>
+</svg>

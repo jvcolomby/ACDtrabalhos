@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Modelo das classes do simulador de frete</title>
+  <desc id="desc">MenuFrete usa LeitorRegras e CalculadoraFrete. LeitorRegras insere RegraFrete em TrieCep. CalculadoraFrete consulta TrieCep e devolve CotacaoFrete.</desc>
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#709d67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .caixa { fill: #f1f5ef; stroke: #aabca7; stroke-width: 2; rx: 15; }
+      .linha { fill: none; stroke: #709d67; stroke-width: 3; marker-end: url(#seta); }
+      .titulo { font: bold 27px Arial, sans-serif; fill: #203128; }
+      .metodo { font: 20px Arial, sans-serif; fill: #405646; }
+      .rotulo { font: 18px Arial, sans-serif; fill: #527c4f; }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#fbfcf9"/>
+  <rect class="caixa" x="45" y="270" width="230" height="150"/>
+  <text class="titulo" x="67" y="320">MenuFrete</text>
+  <text class="metodo" x="67" y="358">main(args)</text>
+  <text class="metodo" x="67" y="391">executar(...)</text>
+
+  <rect class="caixa" x="395" y="65" width="285" height="145"/>
+  <text class="titulo" x="417" y="115">LeitorRegras</text>
+  <text class="metodo" x="417" y="153">carregar(arquivo, trie)</text>
+  <text class="metodo" x="417" y="184">lê o CSV</text>
+
+  <rect class="caixa" x="395" y="280" width="285" height="160"/>
+  <text class="titulo" x="417" y="330">TrieCep</text>
+  <text class="metodo" x="417" y="369">inserir(regra)</text>
+  <text class="metodo" x="417" y="402">buscarMaisEspecifica(cep)</text>
+
+  <rect class="caixa" x="395" y="505" width="285" height="110"/>
+  <text class="titulo" x="417" y="553">CalculadoraFrete</text>
+  <text class="metodo" x="417" y="586">cotar(trie, cep, peso)</text>
+
+  <rect class="caixa" x="825" y="140" width="325" height="135"/>
+  <text class="titulo" x="847" y="189">RegraFrete</text>
+  <text class="metodo" x="847" y="225">prefixo, zona, valores, prazo</text>
+
+  <rect class="caixa" x="825" y="445" width="325" height="135"/>
+  <text class="titulo" x="847" y="494">CotacaoFrete</text>
+  <text class="metodo" x="847" y="530">CEP, regra, peso, total</text>
+
+  <path class="linha" d="M260 283 L385 168"/>
+  <text class="rotulo" x="276" y="205">carrega</text>
+  <path class="linha" d="M275 385 L385 535"/>
+  <text class="rotulo" x="275" y="482">consulta</text>
+  <path class="linha" d="M537 210 L537 270"/>
+  <text class="rotulo" x="552" y="252">insere</text>
+  <path class="linha" d="M537 505 L537 450"/>
+  <text class="rotulo" x="553" y="485">busca</text>
+  <path class="linha" d="M680 350 L815 215"/>
+  <text class="rotulo" x="718" y="270">guarda</text>
+  <path class="linha" d="M680 560 L815 520"/>
+  <text class="rotulo" x="711" y="527">devolve</text>
+</svg>
