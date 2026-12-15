@@ -1,0 +1,18 @@
+# TP3 - Simulador de frete por CEP com Trie
+
+## Objetivo
+
+Desenvolver em Java um simulador que estima o frete e o prazo de entrega a partir do CEP de destino e do peso da encomenda, usando uma Trie para localizar a regra mais específica.
+
+## O que foi feito
+
+- Em dupla, implementamos uma Trie de dígitos e um leitor de CSV com as regras de frete. Cada regra tem prefixo, zona, valor base, valor por quilo e prazo em dias.
+- Criamos um menu no terminal para consultar CEP e peso, exibir a regra aplicada e visualizar os prefixos cadastrados na Trie.
+- Calculamos o frete somando o valor base ao valor por quilo multiplicado pelo peso, com arredondamento para centavos. No arquivo de exemplo, uma encomenda de 2 kg para o CEP 96012345 usa a regra 960 e tem frete de R$ 13,00, com prazo de 2 dias.
+- Preparamos testes para verificar prefixos sobrepostos, uso de uma regra geral, CEP sem cobertura, regras duplicadas, entradas inválidas e arredondamento do frete.
+
+## Dificuldades e decisões
+
+Um mesmo CEP pode combinar com várias regras. Durante a busca, guardamos a última regra encontrada e seguimos pelos dígitos. Se o caminho terminar, usamos a regra guardada. Assim, o CEP 96012345 usa a regra 960 quando 9, 96 e 960 estão cadastradas, enquanto 96300000 usa a regra 96. Também tratamos o CEP como texto para preservar zeros à esquerda e mantivemos a primeira regra quando um prefixo aparece mais de uma vez no CSV.
+
+
